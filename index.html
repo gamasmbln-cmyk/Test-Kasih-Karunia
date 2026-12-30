@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kuisioner Karunia Motivasi</title>
+<style>
+:root{--bg:#faf8f3;--card:#fff;--tx:#1f2a24;--mu:#6b756e;--ac:#2f7d4f;--ac2:#e3f1e8;--bd:#d9ddd5;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161a17;--card:#1f2521;--tx:#eef2ee;--mu:#9aa59d;--ac:#5cbf84;--ac2:#25382c;--bd:#35403a}}
+:root[data-theme="dark"]{--bg:#161a17;--card:#1f2521;--tx:#eef2ee;--mu:#9aa59d;--ac:#5cbf84;--ac2:#25382c;--bd:#35403a}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:var(--bg);color:var(--tx);font-family:Georgia,"Times New Roman",serif;line-height:1.5}
+.w{max-width:560px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:1.4rem;margin:.2em 0}
+.mu{color:var(--mu);font-family:system-ui,sans-serif;font-size:.9rem}
+.c{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:18px;margin-top:16px}
+.bar{height:6px;background:var(--bd);border-radius:3px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:var(--ac);width:0;transition:width .2s}
+.q{font-size:1.2rem;margin:10px 0 16px;min-height:3.6em}
+.o{display:flex;gap:10px;align-items:center;width:100%;text-align:left;font:inherit;font-family:system-ui,sans-serif;font-size:.95rem;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:11px 12px;margin-bottom:8px;cursor:pointer}
+.o b{min-width:26px;height:26px;border-radius:50%;background:var(--ac2);color:var(--ac);display:grid;place-items:center}
+.o.s{border-color:var(--ac);background:var(--ac2)}
+.n{display:flex;gap:10px;margin-top:8px}
+button.p{flex:1;font-family:system-ui,sans-serif;font-size:1rem;padding:12px;border-radius:10px;border:1px solid var(--ac);background:var(--ac);color:#fff;cursor:pointer}
+button.g{background:transparent;color:var(--ac)}
+button:disabled{opacity:.4;cursor:default}
+.r{display:flex;align-items:center;gap:10px;font-family:system-ui,sans-serif;margin:9px 0}
+.r span{width:130px;font-size:.9rem}
+.r div{flex:1;height:14px;background:var(--bd);border-radius:7px;overflow:hidden}
+.r div i{display:block;height:100%;background:var(--mu)}
+.r.t div i{background:var(--ac)}
+.r em{width:34px;text-align:right;font-style:normal;font-size:.9rem}
+.top{background:var(--ac2);border-radius:10px;padding:12px 14px;margin:8px 0;font-family:system-ui,sans-serif}
+.top small{color:var(--mu);display:block}
+.top strong{font-size:1.15rem;font-family:Georgia,serif}
+.h{display:none}
+</style>
+</head>
+<body>
+<div class="w">
+<h1>Kuisioner Karunia Motivasi</h1>
+<div class="mu">Jawab dengan jujur sesuai fakta dalam hidup Anda saat ini.</div>
+
+<div id="intro" class="c">
+<p style="margin-top:0">Ada 70 pernyataan. Beri nilai tiap pernyataan:</p>
+<div class="mu" style="line-height:1.8">0 = tidak pernah dialami<br>1 = jarang dialami<br>2 = kadang-kadang dialami<br>3 = biasanya dialami<br>4 = kebanyakan dialami<br>5 = selalu dialami</div>
+<div class="n"><button class="p" id="start">Mulai</button></div>
+</div>
+
+<div id="quiz" class="c h">
+<div class="mu" id="cnt"></div>
+<div class="bar"><i id="pb"></i></div>
+<div class="q" id="qt"></div>
+<div id="opts"></div>
+<div class="n"><button class="p g" id="prev">Kembali</button><button class="p" id="next">Lanjut</button></div>
+</div>
+
+<div id="res" class="c h"></div>
+</div>
+
+<script>
+var Q=[
+"Dapat cepat dan tepat mengenali sesuatu itu baik atau jahat dan membenci kejahatan.",
+"Cepat mengetahui kebutuhan orang lain dan tanggap memenuhi kebutuhan tersebut.",
+"Menyampaikan kebenaran dengan cara yang logis dan sistematis.",
+"Senang mendorong orang lain untuk hidup berkemenangan.",
+"Rela memberi uang, barang-barang, waktu, dan kasih.",
+"Senang mengatur segala sesuatu yang menjadi tanggung jawabnya.",
+"Memiliki kemampuan yang besar untuk menyatakan kasih.",
+"Menyatakan segala sesuatu itu benar atau salah dengan tegas.",
+"Menjaga agar segala sesuatu rapi dan teratur serta tidak tahan berada di tempat yang kurang tepat.",
+"Selalu suka menguji dengan fakta-fakta yang ada dan memiliki keyakinan yang kuat berdasarkan hal itu.",
+"Lebih suka menerapkan kebenaran daripada menyelidikinya.",
+"Suka memberi dengan diam-diam, tanpa diketahui oleh orang lain.",
+"Dapat mewujudkan ide/pemikiran dan menyampaikannya kepada orang lain dengan jelas.",
+"Selalu mencari hal-hal yang baik pada diri seseorang.",
+"Dapat dengan mudah mengetahui karakter seseorang.",
+"Menyelesaikan apa yang sudah dimulainya dengan tuntas.",
+"Senang belajar dan menyelidiki Alkitab.",
+"Lebih suka belajar segala sesuatu yang dapat digunakan secara praktis.",
+"Senang bila pemberiannya merupakan suatu jawaban doa bagi seseorang.",
+"Senang di bawah otoritas supaya memiliki otoritas.",
+"Menaruh perhatian pada orang yang terluka dan dalam keadaan susah.",
+"Mendorong orang lain untuk bertobat, sehingga dapat menghasilkan buah yang baik.",
+"Lebih tertarik dalam memenuhi kebutuhan orang lain daripada kebutuhan sendiri.",
+"Menginginkan kebenaran ditegakkan dalam setiap situasi dan kecewa jika firman Tuhan yang digunakan di luar konteksnya.",
+"Senang membimbing orang lain tentang langkah-langkah yang praktis dilakukan supaya bertumbuh dan mengembangkan pelayanan mereka.",
+"Ingin memberi yang terbaik, yang dapat ia berikan.",
+"Tidak akan berusaha mengambil suatu tanggung jawab kepemimpinan, kecuali didelegasikan oleh orang-orang yang berotoritas.",
+"Mengambil tindakan untuk menyembuhkan luka dan melepaskan beban yang ada pada orang lain.",
+"Berani hidup berdasarkan prinsip-prinsip rohani (tanpa berkompromi).",
+"Menyatakan kasih pada orang lain lebih banyak dalam perbuatan dan tindakan daripada dalam perkataan.",
+"Mudah mengembangkan dan memakai perbendaharaan kata yang luas.",
+"Sering menemukan kebenaran dalam pengalaman, kemudian dihubungkan dengan Alkitab.",
+"Memberi untuk mendukung dan memberkati orang lain atau membantu suatu pelayanan.",
+"Seorang pribadi yang memiliki visi dengan sudut pandangan yang luas.",
+"Terdorong untuk menolong orang lain supaya memiliki hubungan yang baik dengan sesama.",
+"Senang mendorong pertumbuhan rohani orang lain.",
+"Cenderung untuk melakukan lebih dari apa yang diminta.",
+"Menyelidiki dari mana sumber-sumber pengetahuan yang diajarkan oleh orang lain.",
+"Senang menolong orang lain dengan konseling.",
+"Memiliki kemampuan untuk mengatur uang dengan bijaksana dan baik.",
+"Senang mendelegasikan tugas dan mengawasi orang lain dan tahu menempatkan orang yang tepat untuk menyelesaikan suatu pekerjaan.",
+"Senang melakukan segala sesuatu yang menyenangkan orang lain.",
+"Dipanggil untuk berdoa syafaat bagi orang lain.",
+"Menemukan sukacita terbesar dalam menolong orang.",
+"Merasakan bahwa penyelidikan Alkitab adalah dasar dari pengoperasian semua karunia.",
+"Menginginkan kebenaran ditegakkan dalam setiap situasi.",
+"Cepat membantu dimana kebutuhan terlihat.",
+"Seorang pemimpin yang alami dan sangat cakap.",
+"Menghindari konflik dan perselisihan dengan orang lain.",
+"Memiliki pendapat dan keyakinan yang kuat serta standar pribadi yang ketat.",
+"Sulit berkata \"tidak\" terhadap permintaan tolong.",
+"Memecahkan masalah dengan mempergunakan prinsip yang ditentukan Alkitab.",
+"Percaya pencobaan dan masalah dapat menolong orang untuk bertumbuh.",
+"Berdoa tentang jumlah yang akan diberikan, dan memberi hanya dengan pimpinan Roh Kudus.",
+"Tahu kapan waktunya untuk tetap melakukan metode yang lama dan kapan untuk memperkenalkan yang baru.",
+"Orang bertipe riang dan penuh sukacita.",
+"Ingin sekali melihat kelemahannya sendiri dan menolong orang lain untuk melihat kelemahan mereka juga.",
+"Lebih suka melakukan sendiri suatu pekerjaan daripada menyuruh orang lain untuk melakukannya.",
+"IQ atau tingkat kecerdasannya tinggi.",
+"Menerima orang lain sebagaimana adanya tanpa menghakimi mereka.",
+"Percaya bahwa Allah akan memenuhi segala kebutuhannya.",
+"Senang bekerja sama dan berada di antara orang-orang.",
+"Lebih dikendalikan oleh perasaan daripada pikiran.",
+"Berkeinginan kuat untuk taat kepada Allah dan berani membayar harganya.",
+"Berpandangan bahwa melayani adalah hal yang terpenting dalam kehidupan.",
+"Dapat mendisiplinkan diri dan mengendalikan diri secara emosional.",
+"Ingin cepat menjernihkan masalah dengan orang lain.",
+"Bekerja keras untuk mengumpulkan uang supaya lebih banyak yang dapat ia berikan.",
+"Dapat menahan kritikan sampai tugas tersebut terlaksana.",
+"Bersukacita melihat orang lain diberkati dan berduka cita melihat orang lain terluka."
+];
+var G=["Bernubuat","Melayani","Mengajar","Menasihati","Memberi","Memimpin","Kemurahan Hati"];
+var L=["A","B","C","D","E","F","G"];
+var D=[
+"Melihat benar dan salah dengan jelas, berani menyatakan kebenaran firman Tuhan, dan ingin hidup tanpa kompromi.",
+"Tanggap pada kebutuhan praktis, senang membantu di balik layar, dan setia menyelesaikan tugas.",
+"Suka menyelidiki Alkitab dan menyampaikan kebenaran dengan teratur, logis, dan akurat.",
+"Mendorong orang bertumbuh, memberi langkah praktis, dan melihat potensi dalam diri orang lain.",
+"Rela memberi dengan sukacita, bijak mengelola, dan ingin memberkati orang lain.",
+"Melihat gambaran besar, pandai mengatur dan mendelegasikan, serta menggerakkan orang menuju tujuan.",
+"Peka pada orang yang terluka, penuh empati, dan membangun hubungan yang menghibur."
+];
+var LB=["tidak pernah","jarang","kadang-kadang","biasanya","kebanyakan","selalu"];
+var a=new Array(70).fill(null),i=0,tm=null;
+function $(x){return document.getElementById(x)}
+function show(id){["intro","quiz","res"].forEach(function(k){$(k).classList.toggle("h",k!==id)})}
+function stopTm(){if(tm){clearTimeout(tm);tm=null}}
+function draw(){
+ $("cnt").textContent="Pernyataan "+(i+1)+" dari 70";
+ $("pb").style.width=((i+1)/70*100)+"%";
+ $("qt").textContent=Q[i];
+ var h="";
+ for(var v=0;v<=5;v++){h+='<button class="o'+(a[i]===v?" s":"")+'" data-v="'+v+'"><b>'+v+'</b>'+LB[v]+' dialami</button>'}
+ $("opts").innerHTML=h;
+ $("prev").disabled=i===0;
+ $("next").disabled=a[i]===null;
+ $("next").textContent=i===69?"Lihat hasil":"Lanjut";
+}
+$("opts").addEventListener("click",function(e){
+ var b=e.target.closest(".o");if(!b)return;
+ stopTm();
+ a[i]=+b.dataset.v;draw();
+ if(i<69)tm=setTimeout(function(){tm=null;if(a[i]!==null){i++;draw()}},180);
+});
+$("start").onclick=function(){stopTm();show("quiz");draw()};
+$("prev").onclick=function(){stopTm();if(i>0){i--;draw()}};
+$("next").onclick=function(){stopTm();if(i<69){i++;draw()}else result()};
+function result(){
+ var s=[0,0,0,0,0,0,0];
+ for(var k=0;k<70;k++){s[k%7]+=a[k]}
+ var ord=[0,1,2,3,4,5,6].sort(function(x,y){return s[y]-s[x]});
+ var t1=ord[0],t2=ord[1];
+ var h='<h1>Hasil Anda</h1>';
+ h+='<div class="top"><small>Karunia dominan</small><strong>'+L[t1]+' — '+G[t1]+'</strong> ('+s[t1]+'/50)</div>';
+ h+='<div class="top"><small>Karunia pendukung</small><strong>'+L[t2]+' — '+G[t2]+'</strong> ('+s[t2]+'/50)</div>';
+ h+='<p class="mu" style="margin-bottom:4px">Tentang karunia Anda:</p>';
+ [t1,t2].forEach(function(k){h+='<div class="top"><strong style="font-size:1rem">'+G[k]+'</strong><small>'+D[k]+'</small></div>'});
+ h+='<p class="mu">Dasar Alkitab: Roma 12:6-8. Karunia ini adalah kecenderungan dasar yang Tuhan berikan; skor menunjukkan kecenderungan, bukan batas kemampuan.</p>';
+ h+='<p class="mu">Semua skor:</p>';
+ for(var k=0;k<7;k++){
+  h+='<div class="r'+(k===t1||k===t2?" t":"")+'"><span>'+L[k]+'. '+G[k]+'</span><div><i style="width:'+(s[k]/50*100)+'%"></i></div><em>'+s[k]+'</em></div>';
+ }
+ if(s[ord[0]]===s[ord[1]])h+='<p class="mu">Catatan: skor tertinggi pertama dan kedua sama ('+G[ord[0]]+' dan '+G[ord[1]]+'). Pertimbangkan keduanya.</p>';
+ if(s[ord[1]]===s[ord[2]])h+='<p class="mu">Catatan: skor tertinggi kedua sama dengan '+G[ord[2]]+'. Pertimbangkan keduanya.</p>';
+ h+='<div class="n"><button class="p g" id="back">Ubah jawaban</button><button class="p" id="again">Ulangi</button></div>';
+ $("res").innerHTML=h;show("res");
+ $("back").onclick=function(){i=69;show("quiz");draw()};
+ $("again").onclick=function(){a=new Array(70).fill(null);i=0;show("intro")};
+}
+</script>
+</body>
+</html>
